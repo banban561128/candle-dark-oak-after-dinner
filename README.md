@@ -31,8 +31,9 @@ This creates `/output/` if needed and writes the entry text to
 
 ## Character count
 
-The entry text is under the 1000-character contest limit
-(verified at runtime by `main.py`).
+The entry text is 778 characters, under the 1000-character contest
+limit (verified at runtime by `main.py`, which refuses to write an
+entry that is empty or over the limit).
 
 ## License
 

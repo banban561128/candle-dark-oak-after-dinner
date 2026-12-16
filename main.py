@@ -19,11 +19,26 @@ ENTRY = (
 )
 
 
+MAX_CHARS = 1000
+
+
+def validate(entry: str) -> None:
+    """Guard the contest rules before anything is written out."""
+    if not entry.strip():
+        raise ValueError("entry text must not be empty")
+    if len(entry) > MAX_CHARS:
+        raise ValueError(
+            f"entry is {len(entry)} characters, over the {MAX_CHARS} limit"
+        )
+
+
 def main() -> None:
+    validate(ENTRY)
     output_dir = Path("/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
     print(ENTRY)
+    print(f"[{len(ENTRY)}/{MAX_CHARS} characters]")
 
 
 if __name__ == "__main__":
